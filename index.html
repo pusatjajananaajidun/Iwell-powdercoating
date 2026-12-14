@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipe Lacak Barang Iwel</title>
+<meta name="claude:search" content="Prototipe aplikasi lacak barang untuk bengkel powder coating dan chrome. Pekerja mencatat barang masuk dengan foto, rincian barang, harga atau taksiran pemilik, dan estimasi selesai, lalu menandai proses dan beres. Ada tampilan pelanggan dan tombol kabar lewat WhatsApp. Mirip aplikasi servis atau tiket bengkel.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--ink:#14161a;--mut:#5b636e;--line:#e2e5e9;--soft:#f3f5f6;--acc:#0b5d63;--acc2:#e6f1f1;--warn:#a35a00;--warnbg:#fff3e0;--ok:#1f7a3a;--okbg:#e7f5ea;--bad:#b42318}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1416;--ink:#e8ecee;--mut:#9aa6ad;--line:#25323a;--soft:#152024;--acc:#5fc0c6;--acc2:#12302f;--warn:#f2b45c;--warnbg:#33260f;--ok:#7fd49a;--okbg:#12301c;--bad:#ff8a80}}
+:root[data-theme=dark]{--bg:#0d1416;--ink:#e8ecee;--mut:#9aa6ad;--line:#25323a;--soft:#152024;--acc:#5fc0c6;--acc2:#12302f;--warn:#f2b45c;--warnbg:#33260f;--ok:#7fd49a;--okbg:#12301c;--bad:#ff8a80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,-apple-system,Helvetica,Arial,sans-serif;overflow-x:hidden}
+header{background:var(--acc);color:#fff;padding:14px 16px 0}
+:root[data-theme=dark] header{color:#0d1416}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) header{color:#0d1416}}
+.wrap{max-width:720px;margin:0 auto}
+h1{font:400 26px/1.1 "Libre Caslon Text",Georgia,serif;margin:0 0 2px}
+.sub{font-size:13px;opacity:.85;margin-bottom:10px}
+.role{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.role button{background:rgba(255,255,255,.15);color:inherit;border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:6px 14px;font:500 14px Inter,sans-serif;min-height:36px}
+.role button.on{background:#fff;color:#0b5d63;border-color:#fff}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;color:inherit;opacity:.8;font:600 15px Inter,sans-serif;padding:10px 12px;border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}
+nav button.on{opacity:1;border-bottom-color:#fff}
+.badge{display:inline-block;background:#ffb020;color:#14161a;border-radius:10px;font-size:12px;padding:0 7px;margin-left:4px}
+main{padding:16px}
+.demo{font-size:13px;color:var(--mut);background:var(--soft);border-radius:8px;padding:8px 10px;margin-bottom:14px}
+h2{font-size:20px;margin:4px 0 12px}
+h3{font-size:16px;margin:18px 0 8px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.btn{display:inline-block;text-align:center;text-decoration:none;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 16px;font:600 16px Inter,sans-serif;min-height:48px;width:100%;margin-top:10px;cursor:pointer}
+:root[data-theme=dark] .btn{color:#0d1416}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#0d1416}}
+.btn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.wa{background:#1f9d55;color:#fff}
+.btn.small{width:auto;min-height:40px;padding:8px 12px;font-size:14px;margin-top:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:7px 12px;font:500 14px Inter,sans-serif;color:var(--ink);min-height:38px}
+.chip.on{background:var(--acc2);border-color:var(--acc);color:var(--acc)}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:var(--soft)}
+.item .row{margin-top:6px}
+.x{background:none;border:0;color:var(--bad);font:600 14px Inter,sans-serif;padding:6px 0;min-height:36px}
+.toggle{display:flex;align-items:flex-start;gap:10px;background:var(--warnbg);border-radius:10px;padding:12px;margin-top:12px;font-size:15px}
+.toggle input{width:24px;min-height:24px;height:24px;margin:2px 0 0;flex:none}
+.photos{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.photos img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center;cursor:pointer;background:var(--bg);width:100%;text-align:left;font:inherit;color:inherit}
+.card img{width:60px;height:60px;border-radius:8px;object-fit:cover;flex:none}
+.card .t{font-weight:600}
+.card .m{font-size:13px;color:var(--mut)}
+.st{display:inline-block;font-size:12px;font-weight:600;border-radius:10px;padding:1px 8px;margin-top:3px}
+.s-taksir{background:var(--warnbg);color:var(--warn)}
+.s-diterima{background:var(--soft);color:var(--mut)}
+.s-proses{background:var(--acc2);color:var(--acc)}
+.s-beres{background:var(--okbg);color:var(--ok)}
+.s-diambil{background:var(--soft);color:var(--mut)}
+.s-setuju{background:var(--warnbg);color:var(--warn)}
+.s-batal{background:var(--soft);color:var(--bad)}
+.late{color:var(--bad);font-weight:600}
+.grp{font-size:14px;font-weight:700;color:var(--mut);margin:16px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.r{text-align:right;white-space:nowrap;padding-left:8px}
+.tot td{font-weight:700;border-bottom:0}
+.steps{display:flex;margin:14px 0;position:relative;z-index:0}
+.steps div{flex:1;text-align:center;font-size:12px;color:var(--mut);position:relative;padding-top:22px}
+.steps div:before{content:"";position:absolute;top:4px;left:50%;margin-left:-8px;width:16px;height:16px;border-radius:50%;background:var(--line)}
+.steps div:after{content:"";position:absolute;top:11px;left:-50%;width:100%;height:3px;background:var(--line);z-index:-1}
+.steps div:first-child:after{display:none}
+.steps div.on{color:var(--ink);font-weight:600}
+.steps div.on:before,.steps div.on:after{background:var(--acc)}
+.log{font-size:13px;color:var(--mut)}
+.log div{padding:4px 0;border-bottom:1px dashed var(--line)}
+.kpi{display:flex;gap:8px;flex-wrap:wrap}
+.kpi div{flex:1 1 140px;background:var(--soft);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:22px;color:var(--acc)}
+.kpi span{font-size:13px;color:var(--mut)}
+.cust{border:2px solid var(--ink);border-radius:20px;padding:16px;max-width:380px;margin:0 auto}
+.note{font-size:13px;color:var(--mut);margin-top:6px}
+.msg{background:var(--okbg);color:var(--ok);border-radius:8px;padding:8px 10px;font-size:14px;margin-bottom:10px}
+.hide{display:none}
+.back{background:none;border:0;color:var(--acc);font:600 15px Inter,sans-serif;padding:8px 0;min-height:44px}
+.empty{color:var(--mut);font-size:15px;padding:20px 0;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Iwel Powder Coating</h1>
+<div class="sub">Prototipe aplikasi lacak barang</div>
+<div class="role" id="role">
+<button data-r="pekerja" class="on">Pekerja</button>
+<button data-r="owner">Pak Iwan (owner)</button>
+</div>
+<nav id="nav"></nav>
+</div></header>
+<main><div class="wrap" id="view"><p>Memuat…</p></div></main>
+
+<script>
+(function(){
+var KEY='iwel-proto-v1';
+var PEKERJA=['Pancek','Asep','Dede','Ujang'];
+var TEMPAT=['Powder coating, sandblast, vapor','Chrome dan perseng'];
+var ST={taksir:'Menunggu taksiran',setuju:'Menunggu jawaban pelanggan',diterima:'Diterima',proses:'Diproses',beres:'Beres, siap diambil',diambil:'Sudah diambil',batal:'Batal, barang dikembalikan'};
+var ORDER=['taksir','setuju','diterima','proses','beres','diambil','batal'];
+
+function wheel(c1,c2){
+  var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="'+c2+'"/><circle cx="50" cy="50" r="38" fill="none" stroke="'+c1+'" stroke-width="9"/><circle cx="50" cy="50" r="9" fill="'+c1+'"/>';
+  for(var i=0;i<5;i++){var a=i*72*Math.PI/180;s+='<line x1="50" y1="50" x2="'+(50+33*Math.cos(a)).toFixed(1)+'" y2="'+(50+33*Math.sin(a)).toFixed(1)+'" stroke="'+c1+'" stroke-width="6"/>';}
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s+'</svg>');
+}
+function dayStr(off){var d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function now(){return new Date().getTime();}
+
+function sample(){
+  var h=3600000,t=now();
+  return {next:5,orders:[
+    {id:'A-0001',tempat:0,nama:'Pak Budi',wa:'081234567890',items:[{n:'Velg motor 17 inci',q:2,k:'Hitam doff',p:350000}],dp:200000,est:dayStr(-1),status:'proses',fm:[wheel('#9aa0a6','#e9ecef')],fh:[],log:[{t:t-50*h,s:'Diterima oleh Pancek'},{t:t-30*h,s:'Mulai diproses oleh Asep'}]},
+    {id:'A-0002',tempat:0,nama:'Bengkel Maju Jaya',wa:'082111222333',items:[{n:'Pelek mobil 16 inci',q:4,k:'Silver',p:0},{n:'Rangka motor',q:1,k:'Merah candy',p:0}],dp:0,est:'',status:'taksir',fm:[wheel('#8a8f96','#dde1e5')],fh:[],log:[{t:t-3*h,s:'Diterima oleh Dede, menunggu taksiran Pak Iwan'}]},
+    {id:'A-0003',tempat:1,nama:'Kang Rizal',wa:'085700011122',items:[{n:'Stang motor',q:1,k:'Chrome',p:150000},{n:'Spakbor',q:2,k:'Chrome',p:120000}],dp:100000,est:dayStr(2),status:'diterima',fm:[wheel('#b0b6bd','#eef0f2')],fh:[],log:[{t:t-6*h,s:'Diterima oleh Ujang'}]},
+    {id:'A-0004',tempat:0,nama:'Teh Rina',wa:'089988877766',items:[{n:'Velg motor 14 inci',q:2,k:'Gold',p:300000}],dp:300000,est:dayStr(0),status:'beres',fm:[wheel('#9aa0a6','#e9ecef')],fh:[wheel('#c99a2e','#f6efe0')],log:[{t:t-70*h,s:'Diterima oleh Pancek'},{t:t-48*h,s:'Mulai diproses oleh Asep'},{t:t-2*h,s:'Beres, difoto oleh Asep'}]}
+  ]};
+}
+
+var db;
+function load(){try{db=JSON.parse(localStorage.getItem(KEY));}catch(e){db=null;}if(!db||!db.orders)db=sample();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true;}catch(e){flash='Penyimpanan di HP ini penuh. Hapus pesanan contoh atau kurangi foto.';return false;}}
+load();
+
+var role='pekerja',tab='terima',cur=null,flash='',draft=null;
+var view=document.getElementById('view');
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function rp(n){n=Math.round(+n||0);return 'Rp'+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function total(o){var s=0;o.items.forEach(function(i){s+=(+i.p||0)*(+i.q||1);});return s;}
+function priced(o){return o.items.every(function(i){return +i.p>0;});}
+function fmtDate(s){if(!s)return '-';var p=s.split('-');var b=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];return (+p[2])+' '+b[+p[1]-1];}
+function fmtTime(t){var d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+' '+('0'+d.getHours()).slice(-2)+'.'+('0'+d.getMinutes()).slice(-2);}
+function late(o){return o.est&&(o.status==='diterima'||o.status==='proses')&&o.est<dayStr(0);}
+function find(id){for(var i=0;i<db.orders.length;i++)if(db.orders[i].id===id)return db.orders[i];return null;}
+function waNum(w){w=String(w||'').replace(/\D/g,'');if(w.charAt(0)==='0')w='62'+w.slice(1);return w;}
+function itemsText(o,withPrice){return o.items.map(function(i){return '- '+i.n+' '+i.q+' pcs'+(i.k?' ('+i.k+')':'')+(withPrice&&+i.p?': '+rp(i.p*i.q):'');}).join('\n');}
+var LINK='(link status pesanan, aktif di versi jadi)';
+function waMsg(o,kind){
+  var s='';
+  if(kind==='terima'){s='Halo '+o.nama+', barangnya sudah kami terima di Iwel Powder Coating ya.\nNo. pesanan '+o.id+':\n'+itemsText(o,true)+'\n';
+    if(priced(o))s+='Total '+rp(total(o))+', DP '+rp(o.dp)+', sisa '+rp(total(o)-o.dp)+'.\n';else s+='Harganya sedang ditaksir, nanti kami kabari lewat WA.\n';
+    if(o.est)s+='Perkiraan selesai '+fmtDate(o.est)+'.\n';s+='Cek perkembangannya di sini: '+LINK;}
+  if(kind==='harga'){s='Halo '+o.nama+', taksiran harga untuk pesanan '+o.id+':\n'+itemsText(o,true)+'\nTotal '+rp(total(o))+(o.dp?', DP '+rp(o.dp)+', sisa '+rp(total(o)-o.dp):'')+'.\n'+(o.est?'Perkiraan selesai '+fmtDate(o.est)+'.\n':'')+'Mohon balas WA ini kalau setuju, nanti langsung kami proses ya.';}
+  if(kind==='beres'){s='Halo '+o.nama+', pesanan '+o.id+' sudah beres dan bisa diambil ya.\n'+itemsText(o,false)+'\n'+(total(o)-o.dp>0?'Sisa pembayaran '+rp(total(o)-o.dp)+'.\n':'')+'Foto hasilnya bisa dilihat di sini: '+LINK;}
+  return 'https://wa.me/'+waNum(o.wa)+'?text='+encodeURIComponent(s);
+}
+
+function tabs(){
+  var t=[['terima','Terima barang'],['daftar','Daftar barang']];
+  if(role==='owner'){var n=db.orders.filter(function(o){return o.status==='taksir';}).length;t.push(['taksir','Perlu ditaksir'+(n?'<span class="badge">'+n+'</span>':'')]);t.push(['ringkas','Ringkasan']);}
+  document.getElementById('nav').innerHTML=t.map(function(x){return '<button data-t="'+x[0]+'" class="'+(tab===x[0]&&!cur?'on':'')+'">'+x[1]+'</button>';}).join('');
+}
+
+function card(o){
+  var img=o.fh[0]||o.fm[0]||'';
+  return '<button class="card" data-o="'+esc(o.id)+'">'+(img?'<img src="'+img+'" alt="">':'')+'<div><div class="t">'+esc(o.id)+' · '+esc(o.nama)+'</div><div class="m">'+esc(o.items.map(function(i){return i.n+' '+i.q+' pcs';}).join(', '))+'</div><div class="m">'+(o.est?'<span class="'+(late(o)?'late':'')+'">Selesai '+fmtDate(o.est)+(late(o)?', telat':'')+'</span> · ':'')+esc(TEMPAT[o.tempat].split(',')[0])+'</div><span class="st s-'+o.status+'">'+ST[o.status]+'</span></div></button>';
+}
+
+function vTerima(){
+  if(!draft)draft={tempat:0,pek:PEKERJA[0],items:[{n:'',q:1,k:'',p:''}],owner:false,est:'',fm:[]};
+  var d=draft;
+  return '<h2>Terima barang</h2><div class="demo">Contoh pegawai: Pancek, Asep, Dede, Ujang. Data cuma tersimpan di HP ini.</div>'+
+  '<div class="row"><div><label for="pek">Yang menerima</label><select id="pek">'+PEKERJA.map(function(p){return '<option'+(p===d.pek?' selected':'')+'>'+p+'</option>';}).join('')+'</select></div>'+
+  '<div><label for="tmp">Tempat</label><select id="tmp">'+TEMPAT.map(function(p,i){return '<option value="'+i+'"'+(i==d.tempat?' selected':'')+'>'+p.split(',')[0]+'</option>';}).join('')+'</select></div></div>'+
+  '<label for="nm">Nama pelanggan</label><input id="nm" value="'+esc(d.nama||'')+'" autocomplete="off">'+
+  '<label for="wa">Nomor WA</label><input id="wa" type="tel" inputmode="tel" placeholder="08…" value="'+esc(d.wa||'')+'">'+
+  '<label>Foto barang masuk</label><input id="fm" type="file" accept="image/*" capture="environment" multiple><div class="photos">'+d.fm.map(function(f){return '<img src="'+f+'" alt="">';}).join('')+'</div>'+
+  '<h3>Rincian barang</h3>'+d.items.map(function(it,i){return '<div class="item"><input data-i="'+i+'" data-f="n" placeholder="Nama barang, misalnya velg motor 17 inci" value="'+esc(it.n)+'"><div class="row"><input data-i="'+i+'" data-f="q" type="number" inputmode="numeric" min="1" placeholder="Jumlah" value="'+esc(it.q)+'"><input data-i="'+i+'" data-f="k" placeholder="Warna / keterangan" value="'+esc(it.k)+'"></div>'+
+    (d.owner?'':'<div class="row"><input data-i="'+i+'" data-f="p" type="number" inputmode="numeric" placeholder="Harga per pcs (Rp)" value="'+esc(it.p)+'"></div>')+
+    (d.items.length>1?'<button class="x" data-del="'+i+'">Hapus barang ini</button>':'')+'</div>';}).join('')+
+  '<button class="btn alt small" id="add">+ Tambah barang</button>'+
+  '<label class="toggle"><input type="checkbox" id="own"'+(d.owner?' checked':'')+'><span><b>Belum bisa ditaksir di sini.</b> Harga ditaksir Pak Iwan dulu, pelanggan dikabari lewat WA.</span></label>'+
+  '<label>Perkiraan selesai'+(d.owner?' (boleh dikosongkan, nanti diisi Pak Iwan)':'')+'</label><div class="chips">'+[['1','Besok'],['3','3 hari'],['7','1 minggu'],['14','2 minggu']].map(function(c){var v=dayStr(+c[0]);return '<button class="chip'+(d.est===v?' on':'')+'" data-est="'+v+'">'+c[1]+'</button>';}).join('')+'</div><input id="est" type="date" value="'+esc(d.est)+'" style="margin-top:8px">'+
+  '<label for="dp">DP (kalau ada)</label><input id="dp" type="number" inputmode="numeric" placeholder="0" value="'+esc(d.dp||'')+'">'+
+  '<button class="btn" id="simpan">Simpan barang masuk</button><p class="note" id="err"></p>';
+}
+
+function vDaftar(){
+  var h='<h2>Daftar barang</h2>';
+  ORDER.forEach(function(s){
+    var l=db.orders.filter(function(o){return o.status===s;});
+    if(!l.length)return;
+    h+='<div class="grp">'+ST[s]+' ('+l.length+')</div>'+l.map(card).join('');
+  });
+  return h+'<button class="btn alt small" id="reset">Kembalikan ke data contoh</button>';
+}
+
+function vTaksir(){
+  var l=db.orders.filter(function(o){return o.status==='taksir';});
+  return '<h2>Perlu ditaksir</h2><p class="note">Barang yang pekerja belum bisa taksir sendiri. Buka, isi harga dan perkiraan selesai, lalu kabari pelanggan.</p>'+(l.length?l.map(card).join(''):'<div class="empty">Semua barang sudah ditaksir.</div>');
+}
+
+function vRingkas(){
+  var today=dayStr(0),omset=0,dp=0,piut=0,lateN=0,belum=[];
+  db.orders.forEach(function(o){var tt=total(o);if(o.status!=='taksir'&&o.status!=='setuju'&&o.status!=='batal')omset+=tt;dp+=+o.dp||0;if(o.status!=='diambil'&&o.status!=='batal'&&o.status!=='setuju'&&priced(o)&&tt-o.dp>0){piut+=tt-o.dp;belum.push(o);}if(late(o))lateN++;});
+  var per={};db.orders.forEach(function(o){o.log.forEach(function(g){var m=g.s.match(/oleh (\w+)/);if(m)per[m[1]]=(per[m[1]]||0)+1;});});
+  return '<h2>Ringkasan</h2><div class="kpi"><div><b>'+rp(omset)+'</b><span>Nilai pesanan tercatat</span></div><div><b>'+rp(dp)+'</b><span>DP masuk</span></div><div><b>'+rp(piut)+'</b><span>Belum dibayar</span></div><div><b class="'+(lateN?'late':'')+'">'+lateN+'</b><span>Barang telat</span></div></div>'+
+  '<h3>Jumlah barang per tahap</h3><table>'+ORDER.map(function(s){return '<tr><td>'+ST[s]+'</td><td class="r">'+db.orders.filter(function(o){return o.status===s;}).length+'</td></tr>';}).join('')+'</table>'+
+  '<h3>Kerjaan per pegawai</h3><table>'+Object.keys(per).map(function(k){return '<tr><td>'+esc(k)+'</td><td class="r">'+per[k]+' langkah</td></tr>';}).join('')+'</table>'+
+  '<h3>Belum lunas</h3>'+(belum.length?belum.map(card).join(''):'<div class="empty">Tidak ada.</div>');
+}
+
+function custSteps(o){var keys=['diterima','proses','beres','diambil'],lab=['Diterima','Diproses','Beres','Diambil'],idx=Math.max(0,keys.indexOf(o.status));if(o.status==='taksir'||o.status==='setuju'||o.status==='batal')idx=-1;
+  return '<div class="steps">'+lab.map(function(l,i){return '<div class="'+(i<=idx?'on':'')+'">'+l+'</div>';}).join('')+'</div>';}
+
+function vDetail(o){
+  var tt=total(o),own=role==='owner';
+  var h='<button class="back" id="back">← Kembali</button>'+(flash?'<div class="msg">'+esc(flash)+'</div>':'')+
+  '<h2>'+esc(o.id)+' · '+esc(o.nama)+'</h2><span class="st s-'+o.status+'">'+ST[o.status]+'</span> <span class="note">'+esc(TEMPAT[o.tempat])+'</span>'+custSteps(o)+
+  '<table>'+o.items.map(function(i){return '<tr><td>'+esc(i.n)+' · '+i.q+' pcs'+(i.k?'<br><span class="note">'+esc(i.k)+'</span>':'')+'</td><td class="r">'+(+i.p?rp(i.p*i.q):'belum ditaksir')+'</td></tr>';}).join('')+
+  (priced(o)?'<tr class="tot"><td>Total</td><td class="r">'+rp(tt)+'</td></tr><tr><td>DP</td><td class="r">'+rp(o.dp)+'</td></tr><tr class="tot"><td>Sisa</td><td class="r">'+rp(tt-o.dp)+'</td></tr>':'')+'</table>'+
+  '<p>Perkiraan selesai: <b class="'+(late(o)?'late':'')+'">'+fmtDate(o.est)+(late(o)?', telat':'')+'</b> · WA '+esc(o.wa)+'</p>'+
+  '<h3>Foto masuk</h3><div class="photos">'+(o.fm.map(function(f){return '<img src="'+f+'" alt="Foto barang masuk">';}).join('')||'<span class="note">Belum ada</span>')+'</div>'+
+  (o.fh.length?'<h3>Foto hasil</h3><div class="photos">'+o.fh.map(function(f){return '<img src="'+f+'" alt="Foto hasil">';}).join('')+'</div>':'');
+
+  h+='<h3>Langkah berikutnya</h3>';
+  if(o.status==='taksir'){
+    if(own){h+='<p class="note">Isi harga per pcs untuk tiap barang.</p>'+o.items.map(function(i,k){return '<label for="tp'+k+'">'+esc(i.n)+' ('+i.q+' pcs)</label><input id="tp'+k+'" type="number" inputmode="numeric" placeholder="Harga per pcs (Rp)" value="'+(+i.p||'')+'">';}).join('')+
+      '<label for="test">Perkiraan selesai</label><input id="test" type="date" value="'+esc(o.est)+'"><button class="btn" id="doTaksir">Simpan taksiran</button><p class="note" id="err"></p>';}
+    else h+='<p>Menunggu Pak Iwan menaksir harga. Pindah ke peran <b>Pak Iwan (owner)</b> di atas untuk mencoba.</p>';
+  } else if(o.status==='setuju'){
+    h+='<p>Harga sudah ditaksir Pak Iwan. Kirim harganya ke pelanggan, lalu tandai jawabannya di sini. Barang baru boleh dikerjakan setelah pelanggan setuju.</p><a class="btn wa" href="'+waMsg(o,'harga')+'" target="_blank" rel="noopener">Kirim harga ke WA pelanggan</a><button class="btn" id="doSetuju">Pelanggan setuju, siap diproses</button><button class="btn alt" id="doBatal">Pelanggan tidak jadi</button>';
+  } else if(o.status==='diterima'){
+    h+='<label for="who">Yang mengerjakan</label><select id="who">'+PEKERJA.map(function(p){return '<option>'+p+'</option>';}).join('')+'</select><button class="btn" id="doProses">Mulai proses</button>';
+  } else if(o.status==='proses'){
+    h+='<label for="who">Yang menyelesaikan</label><select id="who">'+PEKERJA.map(function(p){return '<option>'+p+'</option>';}).join('')+'</select><label for="fh">Foto hasil</label><input id="fh" type="file" accept="image/*" capture="environment" multiple><button class="btn" id="doBeres">Tandai beres</button><p class="note" id="err"></p>';
+  } else if(o.status==='beres'){
+    h+='<a class="btn wa" href="'+waMsg(o,'beres')+'" target="_blank" rel="noopener">Kabari pelanggan: siap diambil</a>'+(tt-o.dp>0?'<p class="note">Sisa pembayaran '+rp(tt-o.dp)+' dilunasi saat diambil.</p>':'')+'<button class="btn alt" id="doAmbil">Sudah diambil dan lunas</button>';
+  } else if(o.status==='batal'){h+='<p>Pesanan batal. Barang dikembalikan ke pelanggan'+(o.dp?', DP '+rp(o.dp)+' perlu dikembalikan juga':'')+'.</p>';} else h+='<p>Pesanan selesai.</p>';
+
+  if(o.status==='diterima'||o.status==='proses'){h+='<a class="btn wa" href="'+waMsg(o,'terima')+'" target="_blank" rel="noopener">Kirim info pesanan ke WA pelanggan</a>';}
+  if(o.status==='taksir')h+='<a class="btn wa" href="'+waMsg(o,'terima')+'" target="_blank" rel="noopener">Kabari pelanggan: barang diterima, harga menyusul</a>';
+  h+='<button class="btn alt" id="asCust">Lihat sebagai pelanggan</button>';
+  h+='<h3>Riwayat</h3><div class="log">'+o.log.slice().reverse().map(function(g){return '<div>'+fmtTime(g.t)+' · '+esc(g.s)+'</div>';}).join('')+'</div>';
+  return h;
+}
+
+function vCust(o){
+  var tt=total(o);
+  return '<button class="back" id="backD">← Kembali ke tampilan pekerja</button><p class="note">Begini yang dilihat pelanggan saat membuka link dari WA.</p><div class="cust">'+
+  '<div style="font:400 20px Libre Caslon Text,Georgia,serif">Iwel Powder Coating</div><div class="note">Pesanan '+esc(o.id)+' · '+esc(o.nama)+'</div>'+custSteps(o)+
+  '<p style="margin:0"><b>'+(o.status==='taksir'?'Harga sedang ditaksir':o.status==='setuju'?'Menunggu persetujuan harga dari Anda':ST[o.status])+'</b>'+(o.est&&o.status!=='diambil'?'<br><span class="note">Perkiraan selesai '+fmtDate(o.est)+'</span>':'')+'</p>'+
+  '<table style="margin-top:10px">'+o.items.map(function(i){return '<tr><td>'+esc(i.n)+' · '+i.q+' pcs'+(i.k?'<br><span class="note">'+esc(i.k)+'</span>':'')+'</td><td class="r">'+(+i.p?rp(i.p*i.q):'')+'</td></tr>';}).join('')+
+  (priced(o)?'<tr class="tot"><td>Total</td><td class="r">'+rp(tt)+'</td></tr><tr><td>Sudah dibayar</td><td class="r">'+rp(o.status==='diambil'?tt:o.dp)+'</td></tr><tr class="tot"><td>Sisa</td><td class="r">'+rp(o.status==='diambil'?0:tt-o.dp)+'</td></tr>':'<tr><td colspan="2" class="note">Harga akan dikabari lewat WA.</td></tr>')+'</table>'+
+  '<h3>Foto</h3><div class="photos">'+o.fm.concat(o.fh).map(function(f){return '<img src="'+f+'" alt="">';}).join('')+'</div></div>';
+}
+
+function render(){
+  tabs();
+  var o=cur?find(cur.id):null;
+  if(o&&cur.cust)view.innerHTML=vCust(o);
+  else if(o)view.innerHTML=vDetail(o);
+  else view.innerHTML=(flash&&!o?'<div class="msg">'+esc(flash)+'</div>':'')+(tab==='terima'?vTerima():tab==='daftar'?vDaftar():tab==='taksir'?vTaksir():vRingkas());
+  flash='';
+  window.scrollTo(0,0);
+}
+
+function shrink(file,cb){
+  var r=new FileReader();
+  r.onload=function(){var im=new Image();im.onload=function(){var m=900,w=im.width,h=im.height,s=Math.min(1,m/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.6));};im.onerror=function(){cb(null);};im.src=r.result;};
+  r.readAsDataURL(file);
+}
+function readFiles(input,cb){var fs=[].slice.call(input.files||[]),out=[],n=fs.length;if(!n)return cb(out);fs.forEach(function(f){shrink(f,function(u){if(u)out.push(u);if(--n===0)cb(out);});});}
+
+function syncDraft(){
+  if(!draft)return;
+  var g=function(id){var e=document.getElementById(id);return e?e.value:'';};
+  draft.pek=g('pek');draft.tempat=+g('tmp');draft.nama=g('nm');draft.wa=g('wa');draft.est=g('est');draft.dp=g('dp');
+  [].forEach.call(view.querySelectorAll('[data-f]'),function(e){draft.items[+e.getAttribute('data-i')][e.getAttribute('data-f')]=e.value;});
+}
+
+document.getElementById('role').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;syncDraft();role=b.getAttribute('data-r');[].forEach.call(this.querySelectorAll('button'),function(x){x.className=x===b?'on':'';});if(role==='pekerja'&&(tab==='taksir'||tab==='ringkas'))tab='daftar';if(cur&&cur.cust)cur.cust=false;render();});
+document.getElementById('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;syncDraft();tab=b.getAttribute('data-t');cur=null;render();});
+
+view.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.id==='own'){syncDraft();draft.owner=t.checked;render();}
+  if(t.id==='fm'){syncDraft();readFiles(t,function(a){draft.fm=draft.fm.concat(a);render();});}
+});
+view.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var o=cur?find(cur.id):null,err=document.getElementById('err');
+  if(b.getAttribute('data-o')){syncDraft();cur={id:b.getAttribute('data-o')};render();return;}
+  if(b.getAttribute('data-est')){syncDraft();draft.est=b.getAttribute('data-est');render();return;}
+  if(b.getAttribute('data-del')){syncDraft();draft.items.splice(+b.getAttribute('data-del'),1);render();return;}
+  switch(b.id){
+  case 'add':syncDraft();draft.items.push({n:'',q:1,k:'',p:''});render();break;
+  case 'back':cur=null;render();break;
+  case 'backD':cur.cust=false;render();break;
+  case 'asCust':cur.cust=true;render();break;
+  case 'reset':db=sample();save();render();break;
+  case 'simpan':
+    syncDraft();var d=draft;
+    var items=d.items.filter(function(i){return i.n.trim();}).map(function(i){return {n:i.n.trim(),q:Math.max(1,+i.q||1),k:i.k.trim(),p:d.owner?0:(+i.p||0)};});
+    var miss=!d.nama.trim()?'Isi nama pelanggan.':waNum(d.wa).length<10?'Isi nomor WA pelanggan.':!items.length?'Isi minimal satu barang.':!d.fm.length?'Ambil foto barang masuk dulu.':(!d.owner&&items.some(function(i){return !i.p;}))?'Isi harga tiap barang, atau centang "Belum bisa ditaksir di sini".':(!d.owner&&!d.est)?'Pilih perkiraan selesai.':'';
+    if(miss){err.textContent=miss;err.className='note late';break;}
+    var id='A-'+('000'+db.next).slice(-4);db.next++;
+    var no={id:id,tempat:d.tempat,nama:d.nama.trim(),wa:d.wa.trim(),items:items,dp:+d.dp||0,est:d.est,status:d.owner?'taksir':'diterima',fm:d.fm,fh:[],log:[{t:now(),s:'Diterima oleh '+d.pek+(d.owner?', menunggu taksiran Pak Iwan':'')}]};
+    db.orders.unshift(no);
+    if(save()){draft=null;flash='Tersimpan. Kirim info pesanan ke WA pelanggan dengan tombol hijau.';cur={id:id};}else db.orders.shift();
+    render();break;
+  case 'doTaksir':
+    var ok=true;o.items.forEach(function(i,k){var v=+document.getElementById('tp'+k).value;if(!v)ok=false;i.p=v;});
+    var es=document.getElementById('test').value;
+    if(!ok||!es){err.textContent='Isi harga semua barang dan perkiraan selesai.';err.className='note late';break;}
+    o.est=es;o.status='setuju';o.log.push({t:now(),s:'Ditaksir oleh Pak Iwan: '+rp(total(o))});save();flash='Taksiran tersimpan. Kirim harganya ke pelanggan lewat tombol hijau, lalu tandai jawabannya.';render();break;
+  case 'doSetuju':
+    o.status='diterima';o.log.push({t:now(),s:'Pelanggan setuju harga'});save();flash='Pelanggan setuju. Barang siap diproses.';render();break;
+  case 'doBatal':
+    o.status='batal';o.log.push({t:now(),s:'Pelanggan tidak jadi, barang dikembalikan'});save();render();break;
+  case 'doProses':
+    o.status='proses';o.log.push({t:now(),s:'Mulai diproses oleh '+document.getElementById('who').value});save();render();break;
+  case 'doBeres':
+    var who=document.getElementById('who').value,inp=document.getElementById('fh');
+    if(!inp.files||!inp.files.length){err.textContent='Ambil foto hasil dulu.';err.className='note late';break;}
+    readFiles(inp,function(a){o.fh=o.fh.concat(a);o.status='beres';o.log.push({t:now(),s:'Beres, difoto oleh '+who});save();flash='Ditandai beres. Kabari pelanggan dengan tombol hijau.';render();});break;
+  case 'doAmbil':
+    o.status='diambil';o.dp=total(o);o.log.push({t:now(),s:'Diambil dan lunas'});save();render();break;
+  }
+});
+render();
+})();
+</script>
+</body>
+</html>
