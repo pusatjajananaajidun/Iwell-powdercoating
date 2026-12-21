@@ -393,7 +393,7 @@ main>.back:first-child{margin-top:12px}
 .tl div:first-child:before{background:var(--brand);box-shadow:0 0 0 3px #ffe3d6}
 /* angka besar */
 .big{border-radius:22px;padding:18px;background:var(--dark);position:relative;overflow:hidden}
-.big:after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;border:22px solid rgba(255,90,31,.16)}
+.big:not(.cam):after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;border:22px solid rgba(255,90,31,.16)}
 .big b{font-size:34px}
 .kp b{font-size:19px}
 .bar i,.bar i em{height:7px;border-radius:4px}
@@ -412,6 +412,10 @@ main>.back:first-child{margin-top:12px}
 .ba .f{border-radius:16px;height:170px}
 .toast{border-radius:16px;background:#22252a}
 .foot{margin-top:26px}
+.cam{display:block}
+.cam.big:after{display:none}
+.cam.big{border-radius:16px;padding-top:34px}
+.big:not(.cam):after{display:block}
 </style>
 </head>
 <body>
