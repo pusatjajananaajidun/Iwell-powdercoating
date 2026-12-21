@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Iwel">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#15171a">
 <meta name="robots" content="noindex">
 <title>Iwel Powder Coating</title>
 <style>
@@ -309,6 +309,109 @@ body.cm main{padding:0 0 40px;max-width:520px}
 .days b{display:block;font-size:16px;color:var(--ink);margin:2px 0}
 .mb{margin-bottom:10px}
 @media (min-width:700px){main{padding-top:24px}}
+/* ===== tema baru 21 Des ===== */
+:root{--bg:#f3f3f0;--ink:#15171a;--ink2:#4a4e55;--mut:#878a90;--line:#ebeae6;--line2:#d9d8d3;--brand:#ff5a1f;--brand2:#e84a12;--dark:#15171a;--dark2:#22252a;--orange:#e8571b;--sh:0 1px 2px rgba(20,22,26,.05),0 6px 18px rgba(20,22,26,.05)}
+body{background:var(--bg);letter-spacing:-.005em}
+.top{background:var(--dark);border-bottom:0;padding-bottom:8px}
+.logo b{color:#fff}
+.logo small{color:#8d9096}
+.top .logo svg rect{fill:#22252a}
+.who{background:rgba(255,255,255,.09);border-radius:20px;padding:3px}
+.who button{color:#b9bbbf;border-radius:16px;padding:6px 12px}
+.who button.on{background:#fff;color:var(--dark);box-shadow:none}
+main{padding-top:0}
+.pg-h{margin:0 -16px 16px;padding:10px 16px 22px;background:var(--dark);color:#fff;border-radius:0 0 26px 26px}
+.pg-h h1{font-size:30px;color:#fff}
+.pg-h .d{color:#9da0a6}
+main>.back:first-child{margin-top:12px}
+.sec{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;margin:24px 4px 8px}
+/* kartu */
+.grp,.tl,.act,.sumrow,.dnav,.kp div div{border:0;border-radius:18px;box-shadow:var(--sh)}
+.list{background:none;border:0;border-radius:0;overflow:visible}
+.list .empty{background:#fff;border-radius:18px;box-shadow:var(--sh)}
+.row{background:#fff;border:0;border-radius:18px;box-shadow:var(--sh);margin-bottom:10px;padding:12px;position:relative;overflow:hidden}
+.row:last-child{border-bottom:0}
+.row:active{background:#fbfbfa}
+.row .ph{width:74px;height:74px;border-radius:14px;margin-right:13px}
+.row .nm{font-size:16.5px;font-weight:800}
+.row .id{font-size:11.5px}
+.row .it{font-size:14px;margin-top:2px}
+.row .l3{margin-top:8px}
+.chev{display:none}
+/* status */
+.tag{border-radius:20px;padding:3px 9px 3px 8px;font-size:11.5px;font-weight:700}
+.tag:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin:0 5px 1px 0;vertical-align:middle}
+.t-proses{background:#fff0e8;color:var(--orange)}
+/* segmen dan filter */
+.seg{background:#e8e7e3;border-radius:14px;padding:3px}
+.seg button{border-radius:11px;padding:8px 4px;font-weight:700}
+.seg button.on{box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.fil button{border:0;background:#fff;box-shadow:var(--sh);border-radius:20px;padding:8px 14px}
+.fil button.on{background:var(--brand);color:#fff}
+.fil button.on span{color:#ffd9c9}
+.srch input{background:#fff;box-shadow:var(--sh);border-radius:14px;padding:11px 12px 11px 38px}
+.srch svg{top:12px;left:12px}
+/* perlu perhatian */
+.attn button{border-radius:18px;box-shadow:var(--sh);padding:12px 10px 11px}
+.attn b{font-size:26px}
+.attn .a-r{background:#fff}
+.attn .a-r b{color:#d63a2f}
+.attn .ok{border-radius:18px}
+/* tombol */
+.btn{border-radius:16px;padding:15px 16px;font-weight:800;letter-spacing:-.01em;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.btn.brand,.act .btn:not(.ghost):not(.wa){background:var(--brand)}
+.btn.ghost{border:0;background:#fff;box-shadow:var(--sh)}
+.act .btn.ghost{background:#f3f3f0;box-shadow:none}
+.btn.sm{border-radius:13px}
+.chips button{border:0;background:#f1f0ec;border-radius:12px;padding:10px 2px}
+.chips button.on{background:var(--dark);color:#fff}
+.cam{border-radius:14px;background:#faf9f6}
+.cam.big{border:2px dashed #e6c1b0;background:#fff7f3;color:var(--brand2);height:132px;padding-top:36px;font-size:15px;font-weight:700}
+.addrow{color:var(--brand2)}
+/* bar bawah */
+.tabbar{background:#fff;border-top:0;box-shadow:0 -1px 0 var(--line),0 -6px 20px rgba(20,22,26,.05)}
+.tabbar button{padding:8px 2px 9px;font-size:10.5px;color:#9a9da2}
+.tabbar button.on{color:var(--brand2)}
+.tabbar .plus{color:var(--ink)}
+.tabbar .plus span.c{width:52px;height:52px;border-radius:50%;margin:-26px auto 2px;padding-top:13px;background:var(--brand);box-shadow:0 6px 16px rgba(255,90,31,.35),0 0 0 5px #fff}
+.tabbar .plus span.c svg{width:26px;height:26px}
+.bdg{background:#d63a2f;top:4px}
+/* detail */
+.dh{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:16px}
+.dh h1{font-size:27px}
+.prog i{height:6px;background:#ecebe7}
+.prog div.on i{background:var(--brand)}
+.act{padding:16px;margin-top:12px;border-top:4px solid var(--brand)}
+.act h3{color:var(--brand2);letter-spacing:.07em;font-size:12px}
+.pic .f{border-radius:16px}
+.tahap button{border:0;background:#f1f0ec;border-radius:12px;padding:10px 13px}
+.tahap button.on{background:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(255,90,31,.3)}
+.tahap button.dn{background:#e7f4ec;color:#1b7a43}
+.lbl-c{border-color:var(--brand);border-radius:20px;background:#fffaf7}
+.lbl-c b{color:var(--dark);font-size:48px}
+.tl{padding:8px 16px}
+.tl div:first-child:before{background:var(--brand);box-shadow:0 0 0 3px #ffe3d6}
+/* angka besar */
+.big{border-radius:22px;padding:18px;background:var(--dark);position:relative;overflow:hidden}
+.big:after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;border:22px solid rgba(255,90,31,.16)}
+.big b{font-size:34px}
+.kp b{font-size:19px}
+.bar i,.bar i em{height:7px;border-radius:4px}
+.dnav{padding:4px}
+.dnav button{border-radius:12px;background:#f3f3f0;color:var(--ink)}
+/* absen */
+.hs{background:#f1f0ec;border-radius:12px;padding:3px}
+.hs button{border-radius:9px;padding:8px 10px}
+.av{background:#fff0e8;color:var(--brand2)}
+.pr .rt .tag{margin-top:4px}
+/* halaman pelanggan */
+.cbar{padding-bottom:14px}
+.cp h2{font-size:28px}
+.note2{border-radius:16px}
+.cst div.now:before{box-shadow:inset 0 0 0 3px #fff,0 0 0 4px #ffe3d6}
+.ba .f{border-radius:16px;height:170px}
+.toast{border-radius:16px;background:#22252a}
+.foot{margin-top:26px}
 </style>
 </head>
 <body>
